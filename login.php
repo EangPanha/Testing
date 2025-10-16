@@ -206,4 +206,3 @@ window.addEventListener('resize', initCanvas);
 initCanvas();
 animateParticles();
 </script>
-

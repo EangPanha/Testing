@@ -272,7 +272,7 @@ body {
               <img src="https://img.pacifiko.com/PROD/resize/1/500x500/B0DW29H85Z.jpg" alt="Product 1" class="w-100 rounded-4">
               <div class="slide-info">
                 <h5 class="text-dark">ASUS ROG Strix SCAR 18</h5>
-                <p>$3999.99</p>
+                <p>$2999.99</p>
               </div>
             </div>
 

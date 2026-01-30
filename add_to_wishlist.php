@@ -1,6 +1,8 @@
 <?php
 require_once 'init.php';
 
+header('Content-Type: application/json');
+
 // Check if user is logged in
 if (!is_logged_in()) {
     echo json_encode(['success' => false, 'error' => 'You must be logged in to add items to the wishlist.']);
@@ -32,7 +34,7 @@ function add_to_wishlist($pdo, $user_id, $product_id) {
     }
 
     // Check if the product is already in the wishlist
-    $stmt = $pdo->prepare("SELECT * FROM wishlist WHERE user_id = ? AND product_id = ?");
+    $stmt = $pdo->prepare("SELECT * FROM wishlist_items WHERE user_id = ? AND product_id = ?");
     $stmt->execute([$user_id, $product_id]);
     $item = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -40,7 +42,7 @@ function add_to_wishlist($pdo, $user_id, $product_id) {
         return false; // Product already in the wishlist
     } else {
         // If the product is not in the wishlist, insert it
-        $stmt = $pdo->prepare("INSERT INTO wishlist (user_id, product_id) VALUES (?, ?)");
+        $stmt = $pdo->prepare("INSERT INTO wishlist_items (user_id, product_id) VALUES (?, ?)");
         return $stmt->execute([$user_id, $product_id]);
     }
 }

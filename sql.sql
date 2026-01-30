@@ -1,4 +1,4 @@
-CREATE DATABASE shopdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS shopdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE shopdb;
 
@@ -8,13 +8,15 @@ CREATE TABLE users (
   username VARCHAR(100) UNIQUE NOT NULL,
   email VARCHAR(255) UNIQUE NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'user',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- categories
 CREATE TABLE categories (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL
+  name VARCHAR(100) NOT NULL,
+  icon VARCHAR(100) DEFAULT NULL
 );
 
 -- products
@@ -71,6 +73,14 @@ CREATE TABLE order_items (
   FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
+
+-- Seed categories (used by products.category_id)
+INSERT INTO categories (id, name, icon) VALUES
+(1, 'Phones', 'bi-phone'),
+(2, 'Fashion', 'bi-bag'),
+(3, 'Home', 'bi-house'),
+(4, 'Gaming', 'bi-controller')
+ON DUPLICATE KEY UPDATE name=VALUES(name), icon=VALUES(icon);
 
 
 INSERT INTO products (category_id, name, description, price, image) VALUES
